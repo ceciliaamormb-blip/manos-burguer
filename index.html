@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mano's Burger - Sistema de Vendas</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🍔 Mano's Burger</h1>
+</header>
+
+<nav>
+    <button onclick="mostrarTela('dashboard')">Dashboard</button>
+    <button onclick="mostrarTela('produtos')">Produtos</button>
+    <button onclick="mostrarTela('vendas')">Vendas</button>
+    <button onclick="mostrarTela('relatorios')">Relatórios</button>
+</nav>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="tela">
+
+    <h2>Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Faturamento</h3>
+            <p id="fatDia">R$ 0,00</p>
+        </div>
+
+        <div class="card">
+            <h3>Vendas</h3>
+            <p id="qtdVendas">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Pagamento Mais Usado</h3>
+            <p id="pagamentoPopular">-</p>
+        </div>
+
+        <div class="card">
+            <h3>Produto Mais Vendido</h3>
+            <p id="produtoPopular">-</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUTOS -->
+
+<section id="produtos" class="tela escondido">
+
+    <h2>Cadastro de Produtos</h2>
+
+    <div class="form-produto">
+
+        <input type="hidden" id="produtoId">
+
+        <input
+            type="text"
+            id="nomeProduto"
+            placeholder="Nome do Produto">
+
+        <input
+            type="number"
+            id="precoProduto"
+            placeholder="Preço">
+
+        <select id="categoriaProduto">
+            <option>Hambúrguer</option>
+            <option>Bebida</option>
+        </select>
+
+        <button onclick="salvarProduto()">
+            Salvar Produto
+        </button>
+
+    </div>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody id="listaProdutos">
+        </tbody>
+
+    </table>
+
+</section>
+
+<!-- VENDAS -->
+
+<section id="vendas" class="tela escondido">
+
+    <h2>Nova Venda</h2>
+
+    <div id="catalogo"></div>
+
+    <h3>Pedido</h3>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Qtd</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody id="pedidoTabela"></tbody>
+
+    </table>
+
+    <h2 id="valorTotal">R$ 0,00</h2>
+
+    <select id="formaPagamento">
+        <option>Pix</option>
+        <option>Dinheiro</option>
+        <option>Cartão</option>
+    </select>
+
+    <button onclick="finalizarVenda()">
+        Finalizar Venda
+    </button>
+
+</section>
+
+<!-- RELATÓRIOS -->
+
+<section id="relatorios" class="tela escondido">
+
+    <h2>Relatórios</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Vendido</h3>
+            <p id="relTotal">R$ 0,00</p>
+        </div>
+
+        <div class="card">
+            <h3>Pedidos</h3>
+            <p id="relPedidos">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Pix</h3>
+            <p id="relPix">R$ 0,00</p>
+        </div>
+
+        <div class="card">
+            <h3>Dinheiro</h3>
+            <p id="relDinheiro">R$ 0,00</p>
+        </div>
+
+        <div class="card">
+            <h3>Cartão</h3>
+            <p id="relCartao">R$ 0,00</p>
+        </div>
+
+    </div>
+
+    <h3>Histórico de Vendas</h3>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Pagamento</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody id="historicoVendas"></tbody>
+
+    </table>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
